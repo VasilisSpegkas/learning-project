@@ -14,7 +14,7 @@ services:
       # These env vars are read by the official postgres image on FIRST container startup to auto-create the database
       - POSTGRES_DB=demo
       - POSTGRES_USER=demo
-      - POSTGRES_PASSWORD=demo
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
     # Without the 'volume' the database data would live only inside the container and get wiped every time the container is removed
     volumes:
       - postgres_data:/var/lib/postgresql/data
@@ -48,7 +48,7 @@ services:
       - SPRING_DATA_REDIS_HOST=redis
       - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/demo
       - SPRING_DATASOURCE_USERNAME=demo
-      - SPRING_DATASOURCE_PASSWORD=demo
+      - SPRING_DATASOURCE_PASSWORD=${DB_PASSWORD}
       - SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI=http://localhost:8081/realms/demo-app
       - SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI=http://keycloak:8080/realms/demo-app/protocol/openid-connect/certs
 
